@@ -1291,6 +1291,15 @@ def pconfig(
                 arg = arg.inputs
                 for key, val in arg.subset().items():
                     if key not in kwargs and key in our_fields_excluding_classvars:
+                        # A plain base value cannot initialize a field pinned by the derived config.
+                        # Leave it for the derived default, which is merged last.
+                        if (
+                            target_cls.default_config is not None
+                            and type(arg) is not target_cls
+                            and target_cls._is_pinned(get_type_hints_memoized(target_cls)[key])
+                            and not type(arg)._is_pinned(get_type_hints_memoized(type(arg))[key])
+                        ):
+                            continue
                         kwargs[key] = val
 
             _conditionally_warn_about_missing_pconfiged_decorator(self, others, kwargs)
