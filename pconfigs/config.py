@@ -284,7 +284,7 @@ class PrettyPrinterDataclass:
                             ans += (prefix + "  ),\n").format(" " * len(keystr))
                         else:
                             x_str = self._sanitize_printed_value(string=str(x))
-                            ans += prefix + "  " + x_str + ",\n"
+                            ans += prefix + "  " + str(subkey) + ": " + x_str + ",\n"
 
                     ans += prefix + "},\n"
 
