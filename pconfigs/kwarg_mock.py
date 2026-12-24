@@ -92,7 +92,7 @@ class KwargMockConfig(Config):
 
     def remove_omitted_(self, args: Dict[Any, Any]) -> Dict[Any, Any]:
         for key in list(args.keys()):
-            if args[key] == Omitted:
+            if args[key] is Omitted:
                 args.pop(key)
 
         return args
