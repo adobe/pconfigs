@@ -523,4 +523,24 @@ result = omit_func()
 assert result == "test:6", f"Test 20 Omitted call failed: {result}"
 
 
+#### Test 21: Explicit values are forwarded without comparing them to Omitted.
+class Weights:
+    def __eq__(self, other):
+        raise AssertionError("Unexpected equality check during forwarding")
+
+
+def transform(weights=None):
+    return weights
+
+
+@pconfig(calls=transform)
+class Transform:
+    weights: Omitted[object]
+
+
+weights = Weights()
+assert Transform()() is None
+assert Transform(weights=weights)() is weights
+
+
 print(f"{os.path.basename(__file__)}  Simply-typed config parameter rules: all tests passed.")
